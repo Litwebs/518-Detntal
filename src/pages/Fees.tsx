@@ -50,7 +50,7 @@ export default function Fees() {
       <section className="bg-primary text-primary-foreground py-20">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">518 DENTAL PRICE LIST</h1>
-          <div className="mx-auto h-1 w-16 rounded-full bg-secondary mb-6" />
+          <div className="mx-auto h-1 w-16 bg-secondary mb-6" />
           <p className="max-w-2xl mx-auto text-primary-foreground/70 text-lg">
             Transparent pricing for all our treatments.
           </p>
@@ -61,7 +61,7 @@ export default function Fees() {
         <div className="container mx-auto px-4 max-w-4xl space-y-8">
           {feeCategories.map((cat) => (
             <AnimatedSection key={cat.title}>
-              <Card className="border-none shadow-md overflow-hidden">
+              <Card className="border border-border overflow-hidden">
                 <CardHeader className="bg-warm-white border-b border-border">
                   <CardTitle className="font-serif text-xl text-foreground">{cat.title}</CardTitle>
                 </CardHeader>

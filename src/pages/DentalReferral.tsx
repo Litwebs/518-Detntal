@@ -13,7 +13,7 @@ export default function DentalReferral() {
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
             Dental Referral
           </h1>
-          <div className="mx-auto h-1 w-16 rounded-full bg-secondary mb-6" />
+          <div className="mx-auto h-1 w-16 bg-secondary mb-6" />
           <p className="max-w-2xl mx-auto text-primary-foreground/70 text-lg">
             For GDC registered dentists only. Please complete the form below to
             refer a patient.
@@ -23,7 +23,7 @@ export default function DentalReferral() {
 
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4 max-w-2xl">
-          <Card className="border-none shadow-md">
+          <Card className="border border-border">
             <CardContent className="p-8">
               <form
                 action="https://formsubmit.co/admin@518dental.co.uk"
@@ -117,7 +117,6 @@ export default function DentalReferral() {
                               type="checkbox"
                               name="treatment_area[]"
                               value={opt}
-                              className="rounded"
                             />{" "}
                             {opt}
                           </label>
@@ -145,7 +144,7 @@ export default function DentalReferral() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
+                  className="w-full"
                   size="lg"
                 >
                   Submit Referral

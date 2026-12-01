@@ -131,7 +131,7 @@ export default function Index() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="relative overflow-hidden">
+      <section className="home-hero relative overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroImg}
@@ -140,12 +140,13 @@ export default function Index() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/50" />
         </div>
-        <div className="relative container mx-auto px-4 py-24 md:py-36 lg:py-44">
-          <div className="max-w-2xl">
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-6 animate-fade-up">
+        <div className="relative container mx-auto px-4 py-24 md:py-36 lg:py-40">
+          <div className="max-w-3xl">
+            <p className="mb-6 text-xs tracking-[.22em] text-[#dab783] uppercase animate-fade-up">518 Dental · Rochdale</p>
+            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-normal text-primary-foreground leading-tight mb-6 animate-fade-up">
               Family Dental Care Delivered With a Smile
             </h1>
-            <p className="text-lg text-primary-foreground/80 mb-8 animate-fade-up-delay-1">
+            <p className="max-w-xl text-base md:text-lg text-primary-foreground/80 mb-8 animate-fade-up-delay-1">
               Welcome to 518 Dental, a modern dental practice in Rochdale
               providing both NHS and private treatments in a caring, relaxed
               environment.
@@ -154,31 +155,13 @@ export default function Index() {
               <Button
                 asChild
                 size="lg"
-                className="bg-secondary text-foreground hover:bg-secondary/90 rounded-lg"
               >
                 <Link to="/free-consultation">
                   <MessageCircle className="mr-2 h-4 w-4" /> Free Online Consultation
                 </Link>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="rounded-lg border-background/80 bg-background/95 text-foreground shadow-lg backdrop-blur-sm hover:bg-background hover:text-foreground"
-              >
-                <Link to="/contact">
-                  <Calendar className="mr-2 h-4 w-4" /> Book / Enquire
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="rounded-lg border-secondary/70 bg-secondary text-secondary-foreground shadow-lg hover:bg-secondary/90 hover:text-secondary-foreground"
-              >
-                <Link to="/treatments">
-                  <Stethoscope className="mr-2 h-4 w-4" /> View Treatments
-                </Link>
+              <Button asChild size="lg" variant="outline" className="hero-secondary">
+                <Link to="/treatments">Explore treatments</Link>
               </Button>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-primary-foreground/85">Tell us about your smile and add optional photos. No obligation to proceed. Prefer to call? <a href="tel:01706527127" className="font-medium underline underline-offset-4">01706 527127</a></p>
@@ -198,7 +181,7 @@ export default function Index() {
             <li className="flex items-center gap-3"><Camera className="h-5 w-5 shrink-0 text-secondary" /> Add up to 10 photos, if you’d like</li>
             <li className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-secondary" /> Hear from the team, with no obligation</li>
           </ul>
-          <Button asChild size="lg" variant="secondary" className="h-auto min-h-12 w-full whitespace-normal py-3 text-foreground lg:w-auto">
+          <Button asChild size="lg" variant="secondary" className="h-auto min-h-12 w-full whitespace-normal py-3 lg:w-auto">
             <Link to="/free-consultation">Request a free consultation</Link>
           </Button>
         </div>
@@ -228,10 +211,10 @@ export default function Index() {
               ].map((item) => (
                 <Card
                   key={item.title}
-                  className="border-none shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                  className="border border-border transition-all duration-300"
                 >
                   <CardContent className="flex items-start gap-4 p-6">
-                    <div className="rounded-xl bg-secondary/10 p-3">
+                    <div className="bg-secondary/10 p-3">
                       <item.icon className="h-6 w-6 text-secondary" />
                     </div>
                     <div>
@@ -258,18 +241,18 @@ export default function Index() {
               title="Our Treatments"
               subtitle="Comprehensive dental care for the whole family"
             />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="treatment-grid grid sm:grid-cols-2 lg:grid-cols-5">
               {treatments.map((t) => (
                 <Link key={t.name} to="/treatments">
-                  <Card className="h-full border-none shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group cursor-pointer">
-                    <CardContent className="p-5 text-center">
-                      <div className="mx-auto mb-3 rounded-xl bg-secondary/10 p-3 w-fit group-hover:bg-secondary/20 transition-colors">
+                  <Card className="h-full border border-border transition-all duration-300 group cursor-pointer">
+                    <CardContent className="p-6 text-left">
+                      <div className="mb-5 bg-secondary/10 p-3 w-fit group-hover:bg-secondary/20 transition-colors">
                         <t.icon className="h-5 w-5 text-secondary" />
                       </div>
-                      <h3 className="font-serif text-sm font-semibold mb-1">
+                      <h3 className="font-serif text-xl font-medium mb-2">
                         {t.name}
                       </h3>
-                      <p className="text-xs text-muted-foreground">{t.desc}</p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
                     </CardContent>
                   </Card>
                 </Link>
@@ -279,10 +262,9 @@ export default function Index() {
               <Button
                 asChild
                 variant="outline"
-                className="rounded-lg border-secondary text-secondary hover:bg-secondary/10"
               >
                 <Link to="/treatments">
-                  View All Treatments <ArrowRight className="ml-2 h-4 w-4" />
+                  View All Treatments
                 </Link>
               </Button>
             </div>
@@ -302,10 +284,10 @@ export default function Index() {
               {whyChoose.map((item) => (
                 <Card
                   key={item.title}
-                  className="border border-secondary/20 shadow-none hover:shadow-lg hover:border-secondary/40 transition-all duration-300 hover:-translate-y-1"
+                  className="border border-secondary/20 hover:border-secondary/40 transition-all duration-300"
                 >
                   <CardContent className="p-6 text-center">
-                    <div className="mx-auto mb-4 rounded-full bg-secondary/10 p-4 w-fit">
+                    <div className="mx-auto mb-4 bg-secondary/10 p-4 w-fit">
                       <item.icon className="h-6 w-6 text-secondary" />
                     </div>
                     <h3 className="font-serif text-lg font-semibold mb-2">
@@ -328,7 +310,7 @@ export default function Index() {
               title="Meet Our Team"
               subtitle="Husband and wife led practice committed to your dental health"
             />
-            <div className="mx-auto mb-10 max-w-4xl rounded-3xl border border-secondary/20 bg-card p-8 text-center shadow-sm md:p-10">
+            <div className="mx-auto mb-10 max-w-4xl border border-secondary/20 bg-card p-8 text-center md:p-10">
               <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
                 Dr Lawiza Kiani and Dr Sajid Malik are the proud owners and
                 principal dentists at 518 Dental. Together, they have built a
@@ -341,10 +323,10 @@ export default function Index() {
               {teamPreview.map((member) => (
                 <Card
                   key={member.name}
-                  className="overflow-hidden border-none shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                  className="overflow-hidden border border-border transition-all duration-300"
                 >
                   <CardContent className="p-8">
-                    <div className="mb-5 mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-4 border-secondary/20 bg-secondary/10 shadow-sm">
+                    <div className="mb-5 mx-auto flex h-28 w-28 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
                       {member.image ? (
                         <img src={member.image} alt={member.name} className={`h-full w-full object-cover object-center ${member.portraitClass ?? ""}`} loading="lazy" decoding="async" />
                       ) : (
@@ -373,10 +355,9 @@ export default function Index() {
               <Button
                 asChild
                 variant="outline"
-                className="rounded-lg border-secondary text-secondary hover:bg-secondary/10"
               >
                 <Link to="/meet-the-team">
-                  Meet The Team <ArrowRight className="ml-2 h-4 w-4" />
+                  Meet The Team
                 </Link>
               </Button>
             </div>
@@ -394,7 +375,7 @@ export default function Index() {
             />
             <div className="grid gap-8 lg:grid-cols-2">
               <div>
-                <Card className="border-none shadow-md">
+                <Card className="border border-border">
                   <CardContent className="p-6">
                     <h3 className="font-serif text-xl font-semibold mb-4 flex items-center gap-2">
                       <Clock className="h-5 w-5 text-secondary" /> Opening Hours
@@ -437,7 +418,7 @@ export default function Index() {
                   </CardContent>
                 </Card>
               </div>
-              <div className="rounded-lg overflow-hidden shadow-md min-h-[350px]">
+              <div className="overflow-hidden min-h-[350px]">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2370.5!2d-2.1677!3d53.6078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bb9a57a2b1d1f%3A0x518dental!2s518A+Bury+Rd%2C+Rochdale+OL11+4DQ!5e0!3m2!1sen!2suk!4v1"
                   width="100%"
@@ -453,7 +434,6 @@ export default function Index() {
             <div className="text-center mt-8">
               <Button
                 asChild
-                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
               >
                 <a
                   href="https://www.google.com/maps/dir/?api=1&destination=518A+Bury+Road+Rochdale+OL11+4DQ"
@@ -474,7 +454,7 @@ export default function Index() {
           <h2 className="font-serif text-3xl md:text-4xl font-semibold mb-4">
             Ready to Book Your Appointment?
           </h2>
-          <div className="mx-auto h-1 w-16 rounded-full bg-secondary mb-6" />
+          <div className="mx-auto h-1 w-16 bg-secondary mb-6" />
           <p className="text-primary-foreground/70 mb-8 max-w-xl mx-auto">
             We'd love to hear from you. Get in touch today to schedule your
             visit.
@@ -483,7 +463,6 @@ export default function Index() {
             <Button
               asChild
               size="lg"
-              className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
             >
               <a href="tel:01706527127">
                 <Phone className="mr-2 h-4 w-4" /> Call 01706 527127
@@ -492,8 +471,7 @@ export default function Index() {
             <Button
               asChild
               size="lg"
-              variant="outline"
-              className="bg-secondary text-secondary-foreground border-secondary hover:bg-secondary/90 hover:text-secondary-foreground rounded-lg"
+              variant="secondary"
             >
               <Link to="/contact">
                 <Calendar className="mr-2 h-4 w-4" /> Enquire Online
@@ -511,7 +489,7 @@ export default function Index() {
               title="Get In Touch"
               subtitle="Send us a quick message and we'll get back to you"
             />
-            <Card className="border-none shadow-md">
+            <Card className="border border-border">
               <CardContent className="p-6">
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
@@ -569,7 +547,7 @@ export default function Index() {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
+                    className="w-full"
                   >
                     Send Message
                   </Button>

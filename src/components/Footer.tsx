@@ -23,7 +23,7 @@ export default function Footer() {
             <img
               src={logo}
               alt="518 Dental"
-              className="h-12 w-auto rounded-md bg-white p-1"
+              className="h-12 w-auto bg-white p-1"
             />
             <p className="text-sm text-primary-foreground/70 leading-relaxed">
               Family dental care delivered with a smile. Providing NHS and

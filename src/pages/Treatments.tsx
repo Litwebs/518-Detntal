@@ -78,7 +78,7 @@ export default function Treatments() {
       <section className="bg-primary text-primary-foreground py-20">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Our Treatments</h1>
-          <div className="mx-auto h-1 w-16 rounded-full bg-secondary mb-6" />
+          <div className="mx-auto h-1 w-16 bg-secondary mb-6" />
           <p className="max-w-2xl mx-auto text-primary-foreground/70 text-lg">
             Comprehensive dental care for the whole family.
           </p>
@@ -92,13 +92,13 @@ export default function Treatments() {
               <AnimatedSection>
                 <Accordion type="single" collapsible value={openTreatment} onValueChange={setOpenTreatment} className="space-y-4">
                   {treatments.map((t) => (
-                    <AccordionItem key={t.name} id={treatmentId(t.name)} value={t.name} className="scroll-mt-28 border border-border rounded-lg px-6 overflow-hidden">
+                    <AccordionItem key={t.name} id={treatmentId(t.name)} value={t.name} className="scroll-mt-28 border border-border px-6 overflow-hidden">
                       <AccordionTrigger className="font-serif text-lg font-semibold hover:no-underline hover:text-secondary">
                         {t.name}
                       </AccordionTrigger>
                       <AccordionContent>
                         <p className="text-muted-foreground leading-relaxed pb-2">{t.desc}</p>
-                        <Button asChild size="sm" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg mt-2">
+                        <Button asChild size="sm" className="mt-2">
                           <Link to="/contact">Enquire About This Treatment</Link>
                         </Button>
                       </AccordionContent>
@@ -111,12 +111,12 @@ export default function Treatments() {
             {/* Sticky sidebar */}
             <div className="hidden lg:block">
               <div className="sticky top-24">
-                <Card className="border-secondary/20 shadow-md">
+                <Card className="border-secondary/20">
                   <CardContent className="p-6 text-center">
                     <Calendar className="h-8 w-8 text-secondary mx-auto mb-4" />
                     <h3 className="font-serif text-lg font-semibold mb-2">Interested in a treatment?</h3>
                     <p className="text-sm text-muted-foreground mb-4">Get in touch to discuss your options.</p>
-                    <Button asChild className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg">
+                    <Button asChild className="w-full">
                       <Link to="/contact">Book / Enquire</Link>
                     </Button>
                     <div className="mt-4">
@@ -134,7 +134,7 @@ export default function Treatments() {
 
       {/* Mobile fixed CTA */}
       <div className="fixed bottom-16 left-0 right-0 z-40 p-3 lg:hidden">
-        <Button asChild className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg shadow-lg">
+        <Button asChild className="w-full">
           <Link to="/contact"><Calendar className="mr-2 h-4 w-4" /> Enquire About Treatment</Link>
         </Button>
       </div>

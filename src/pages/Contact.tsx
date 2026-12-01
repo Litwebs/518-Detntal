@@ -53,7 +53,7 @@ export default function Contact() {
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
             Contact Us
           </h1>
-          <div className="mx-auto h-1 w-16 rounded-full bg-secondary mb-6" />
+          <div className="mx-auto h-1 w-16 bg-secondary mb-6" />
           <p className="max-w-2xl mx-auto text-primary-foreground/70 text-lg">
             We'd love to hear from you. Get in touch today.
           </p>
@@ -66,7 +66,7 @@ export default function Contact() {
             {/* Contact Info */}
             <AnimatedSection>
               <div className="space-y-6">
-                <Card className="border-none shadow-md">
+                <Card className="border border-border">
                   <CardContent className="p-6 space-y-4">
                     <h3 className="font-serif text-xl font-semibold">
                       Practice Details
@@ -91,7 +91,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-none shadow-md">
+                <Card className="border border-border">
                   <CardContent className="p-6">
                     <h3 className="font-serif text-xl font-semibold mb-4 flex items-center gap-2">
                       <Clock className="h-5 w-5 text-secondary" /> Opening Hours
@@ -114,7 +114,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-none shadow-md">
+                <Card className="border border-border">
                   <CardContent className="p-6 space-y-4">
                     <div className="flex items-start gap-3">
                       <AlertTriangle className="h-5 w-5 text-secondary mt-0.5" />
@@ -149,7 +149,7 @@ export default function Contact() {
             {/* Form + Map */}
             <AnimatedSection>
               <div className="space-y-6">
-                <Card className="border-none shadow-md">
+                <Card className="border border-border">
                   <CardContent className="p-6">
                     <h3 className="font-serif text-xl font-semibold mb-4">
                       Send Us a Message
@@ -211,7 +211,7 @@ export default function Contact() {
                               treatment: e.target.value,
                             })
                           }
-                          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                          className="flex h-10 w-full border border-input bg-background px-3 py-2 text-sm"
                         >
                           <option value="">Select a treatment...</option>
                           <option>Examination</option>
@@ -264,7 +264,7 @@ export default function Contact() {
                       </div>
                       <Button
                         type="submit"
-                        className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
+                        className="w-full"
                       >
                         Send Message
                       </Button>
@@ -272,7 +272,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <div className="rounded-lg overflow-hidden shadow-md">
+                <div className="overflow-hidden">
                   <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2370.5!2d-2.1677!3d53.6078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bb9a57a2b1d1f%3A0x518dental!2s518A+Bury+Rd%2C+Rochdale+OL11+4DQ!5e0!3m2!1sen!2suk!4v1"
                     width="100%"
@@ -285,7 +285,7 @@ export default function Contact() {
                 </div>
                 <Button
                   asChild
-                  className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
+                  className="w-full"
                 >
                   <a
                     href="https://www.google.com/maps/dir/?api=1&destination=518A+Bury+Road+Rochdale+OL11+4DQ"

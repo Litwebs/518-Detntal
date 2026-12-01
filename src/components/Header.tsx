@@ -1,105 +1,65 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
-const logo = `${import.meta.env.BASE_URL}518.jpg`;
-
-const navLinks = [
-  { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
-  { label: "Meet The Team", to: "/meet-the-team" },
-  { label: "Patient Journey", to: "/patient-journey" },
+const practiceLinks = [
+  { label: "About the practice", to: "/about" },
+  { label: "Meet the team", to: "/meet-the-team" },
+  { label: "Your patient journey", to: "/patient-journey" },
+  { label: "Dental referrals", to: "/dental-referral" },
+];
+const mainLinks = [
   { label: "Treatments", to: "/treatments" },
-  { label: "Free Consultation", to: "/free-consultation" },
   { label: "Fees", to: "/fees" },
-  { label: "Dental Referral", to: "/dental-referral" },
-  { label: "Contact", to: "/contact" },
+  { label: "Contact & booking", to: "/contact" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
-
+  const { pathname } = useLocation();
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+  const current = (to: string) => pathname === to ? "page" as const : undefined;
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
-      <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt="518 Dental" className="h-12 w-auto" />
+    <header className="site-header sticky top-0 z-50 border-b border-border bg-background">
+      <div className="container mx-auto flex h-20 items-center justify-between gap-6 px-5 md:h-24 md:px-8">
+        <Link to="/" aria-label="518 Dental home" className="shrink-0">
+          <img src={`${import.meta.env.BASE_URL}518.jpg`} alt="518 Dental" className="h-12 w-auto md:h-14" />
         </Link>
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-0 xl:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`px-2 py-2 text-sm font-medium transition-colors hover:text-secondary ${
-                location.pathname === link.to
-                  ? "text-secondary"
-                  : "text-foreground"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+          <DropdownMenu>
+            <DropdownMenuTrigger className="nav-link flex items-center gap-2" data-active={practiceLinks.some(link => link.to === pathname)}>
+              Our practice <ChevronDown className="h-3 w-3" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" sideOffset={24} className="w-64 border-border bg-background p-2">
+              {practiceLinks.map(link => <DropdownMenuItem key={link.to} asChild className="cursor-pointer px-4 py-3 focus:bg-muted focus:text-foreground"><Link to={link.to} aria-current={current(link.to)}>{link.label}</Link></DropdownMenuItem>)}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {mainLinks.map(link => <Link key={link.to} to={link.to} aria-current={current(link.to)} className="nav-link">{link.label}</Link>)}
         </nav>
-
-        <div className="hidden items-center gap-3 xl:flex">
-          <a
-            href="tel:01706527127"
-            className="text-secondary hover:text-secondary/80 transition-colors"
-          >
-            <Phone className="h-5 w-5" />
-          </a>
-          <Button
-            asChild
-            className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
-          >
-            <Link to="/contact">Book / Enquire</Link>
-          </Button>
+        <div className="hidden items-center gap-5 lg:flex">
+          <a href="tel:01706527127" aria-label="Call 518 Dental on 01706 527127" className="p-2 text-foreground hover:text-secondary"><Phone className="h-5 w-5" /></a>
+          <Button asChild><Link to="/free-consultation">Free consultation</Link></Button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="xl:hidden text-foreground p-2"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          aria-expanded={open}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        <button onClick={() => setOpen(!open)} className="flex h-12 items-center gap-3 lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
+          <span className="text-xs uppercase tracking-widest">Menu</span>{open ? <X /> : <Menu />}
         </button>
       </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div className="xl:hidden border-t border-border bg-card animate-fade-up">
-          <nav className="container mx-auto flex flex-col px-4 py-4 gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setOpen(false)}
-                className={`rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-muted ${
-                  location.pathname === link.to
-                    ? "text-secondary bg-muted"
-                    : "text-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Button
-              asChild
-              className="mt-2 bg-secondary text-secondary-foreground hover:bg-secondary/90"
-            >
-              <Link to="/contact" onClick={() => setOpen(false)}>
-                Book / Enquire
-              </Link>
-            </Button>
-          </nav>
+      {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation border-t border-border bg-background px-6 py-5 lg:hidden">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div><p className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">Our practice</p>{practiceLinks.map(link => <Link className="mobile-nav-link" key={link.to} to={link.to} aria-current={current(link.to)}>{link.label}</Link>)}</div>
+          <div>{mainLinks.map(link => <Link className="mobile-nav-link" key={link.to} to={link.to} aria-current={current(link.to)}>{link.label}</Link>)}<Button asChild className="mt-4 w-full"><Link to="/free-consultation">Free consultation</Link></Button></div>
         </div>
-      )}
+      </nav>}
     </header>
   );
 }

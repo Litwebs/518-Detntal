@@ -36,14 +36,14 @@ const steps = [
         Contact us by phone on{" "}
         <a
           href="tel:01706527127"
-          className="inline-flex rounded-full bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90"
+          className="inline-flex bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90"
         >
           01706 527127
         </a>{" "}
         or via our{" "}
         <Link
           to="/contact"
-          className="inline-flex rounded-full border border-secondary/30 bg-secondary/10 px-3 py-1 text-sm font-semibold text-secondary transition-colors hover:bg-secondary/20"
+          className="inline-flex border border-secondary/30 bg-secondary/10 px-3 py-1 text-sm font-semibold text-secondary transition-colors hover:bg-secondary/20"
         >
           online enquiry
         </Link>{" "}
@@ -82,7 +82,7 @@ export default function PatientJourney() {
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
             Your Patient Journey
           </h1>
-          <div className="mx-auto h-1 w-16 rounded-full bg-secondary mb-6" />
+          <div className="mx-auto h-1 w-16 bg-secondary mb-6" />
           <p className="max-w-2xl mx-auto text-primary-foreground/70 text-lg">
             What to expect when you visit 518 Dental.
           </p>
@@ -98,7 +98,7 @@ export default function PatientJourney() {
               {steps.map((step, i) => (
                 <AnimatedSection key={step.title}>
                   <div className="flex gap-6 relative">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground font-bold text-lg z-10">
+                    <div className="flex-shrink-0 w-12 h-12 bg-secondary flex items-center justify-center text-secondary-foreground font-bold text-lg z-10">
                       {i + 1}
                     </div>
                     <div className="pt-1">
@@ -117,7 +117,7 @@ export default function PatientJourney() {
           </div>
           <div className="mt-12 text-center">
             <p className="mb-4 text-muted-foreground">Ready to arrange an appointment or have a question about your care?</p>
-            <Link to="/contact" className="inline-flex items-center justify-center rounded-lg bg-secondary px-6 py-3 font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+            <Link to="/contact" className="inline-flex items-center justify-center bg-secondary px-6 py-3 font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
               Contact Us
             </Link>
           </div>

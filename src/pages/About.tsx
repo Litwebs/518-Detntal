@@ -73,7 +73,7 @@ export default function About() {
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
             About 518 Dental
           </h1>
-          <div className="mx-auto h-1 w-16 rounded-full bg-secondary mb-6" />
+          <div className="mx-auto h-1 w-16 bg-secondary mb-6" />
           <p className="max-w-2xl mx-auto text-primary-foreground/70 text-lg">
             A passionate team dedicated to providing outstanding dental care in
             Rochdale.
@@ -130,10 +130,10 @@ export default function About() {
               {values.map((v) => (
                 <Card
                   key={v.title}
-                  className="border border-secondary/20 shadow-none hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                  className="border border-secondary/20 transition-all duration-300"
                 >
                   <CardContent className="p-6 text-center">
-                    <div className="mx-auto mb-4 rounded-full bg-secondary/10 p-4 w-fit">
+                    <div className="mx-auto mb-4 bg-secondary/10 p-4 w-fit">
                       <v.icon className="h-6 w-6 text-secondary" />
                     </div>
                     <h3 className="font-serif text-lg font-semibold mb-2">

@@ -7,6 +7,10 @@ export function useScrollAnimation(threshold = 0.15) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      setIsVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -15,7 +19,7 @@ export function useScrollAnimation(threshold = 0.15) {
           observer.unobserve(el);
         }
       },
-      { threshold }
+      { threshold: Math.min(threshold, 0.02) }
     );
 
     observer.observe(el);

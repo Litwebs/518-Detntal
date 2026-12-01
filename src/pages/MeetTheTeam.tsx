@@ -41,7 +41,7 @@ export default function MeetTheTeam() {
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
             Meet The Team
           </h1>
-          <div className="mx-auto h-1 w-16 rounded-full bg-secondary mb-6" />
+          <div className="mx-auto h-1 w-16 bg-secondary mb-6" />
           <p className="max-w-2xl mx-auto text-primary-foreground/70 text-lg">
             Get to know the people behind your smile.
           </p>
@@ -51,7 +51,7 @@ export default function MeetTheTeam() {
       <AnimatedSection>
         <section className="py-16 bg-card">
           <div className="container mx-auto px-4 max-w-4xl">
-            <div className="rounded-3xl border border-secondary/20 bg-warm-white p-8 text-center shadow-sm md:p-10">
+            <div className="border border-secondary/20 bg-warm-white p-8 text-center md:p-10">
               <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
                 Dr Lawiza Kiani and Dr Sajid Malik are the proud owners and
                 principal dentists at 518 Dental. Together, they have built a
@@ -72,11 +72,11 @@ export default function MeetTheTeam() {
               {team.map((member) => (
                 <Card
                   key={member.name}
-                  className="border-none shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+                  className="border border-border transition-all duration-300 cursor-pointer"
                   onClick={() => setSelected(member)}
                 >
                   <CardContent className="p-8 text-center">
-                    <div className="mb-6 mx-auto flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-4 border-secondary/20 bg-secondary/10 shadow-sm">
+                    <div className="mb-6 mx-auto flex h-36 w-36 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
                       {member.image ? (
                         <img src={member.image} alt={member.name} className={`h-full w-full object-cover object-center ${member.portraitClass ?? ""}`} loading="lazy" decoding="async" />
                       ) : (
@@ -99,8 +99,8 @@ export default function MeetTheTeam() {
                     </p>
                     <div className="flex flex-col gap-2">
                       <Button
-                        variant="outline"
-                        className="rounded-lg border-secondary text-secondary hover:bg-secondary/10 hover:!text-primary"
+                        variant="secondary"
+                        className="hover:!text-primary"
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelected(member);
@@ -110,7 +110,6 @@ export default function MeetTheTeam() {
                       </Button>
                       <Button
                         asChild
-                        className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
                       >
                         <Link to="/contact">Book an Appointment</Link>
                       </Button>
@@ -125,7 +124,7 @@ export default function MeetTheTeam() {
 
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
         <DialogContent className="max-w-lg max-h-[90dvh] overflow-y-auto">
-          <div className="mx-auto flex h-40 w-40 items-center justify-center overflow-hidden rounded-full border-4 border-secondary/20 bg-secondary/10 shadow-sm">
+          <div className="mx-auto flex h-40 w-40 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
             {selected?.image ? (
               <img src={selected.image} alt={selected.name} className={`h-full w-full object-cover object-center ${selected?.portraitClass ?? ""}`} loading="lazy" decoding="async" />
             ) : (
@@ -149,7 +148,7 @@ export default function MeetTheTeam() {
           </div>
           <Button
             asChild
-            className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg mt-2"
+            className="mt-2"
           >
             <Link to="/contact" onClick={() => setSelected(null)}>
               Book an Appointment
