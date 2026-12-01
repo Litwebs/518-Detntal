@@ -18,6 +18,9 @@ import {
   Search,
   Syringe,
   Crown,
+  MessageCircle,
+  Camera,
+  Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -151,11 +154,11 @@ export default function Index() {
               <Button
                 asChild
                 size="lg"
-                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-lg"
+                className="bg-secondary text-foreground hover:bg-secondary/90 rounded-lg"
               >
-                <a href="tel:01706527127">
-                  <Phone className="mr-2 h-4 w-4" /> Call Now
-                </a>
+                <Link to="/free-consultation">
+                  <MessageCircle className="mr-2 h-4 w-4" /> Free Online Consultation
+                </Link>
               </Button>
               <Button
                 asChild
@@ -178,7 +181,26 @@ export default function Index() {
                 </Link>
               </Button>
             </div>
+            <p className="mt-4 text-sm leading-relaxed text-primary-foreground/85">Tell us about your smile and add optional photos. No obligation to proceed. Prefer to call? <a href="tel:01706527127" className="font-medium underline underline-offset-4">01706 527127</a></p>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-warm-white py-12 md:py-16" aria-labelledby="home-consultation-heading">
+        <div className="container mx-auto grid items-center gap-8 px-4 lg:grid-cols-[1.1fr_1fr_auto]">
+          <div>
+            <p className="mb-3 text-xs font-semibold tracking-[.16em] text-secondary">START WITH A CONVERSATION</p>
+            <h2 id="home-consultation-heading" className="font-serif text-3xl font-medium leading-tight md:text-4xl">Your questions. Your smile.<br />A free first step.</h2>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">Not sure which treatment is right for you? Share what you’d like help with, and we’ll get in touch to discuss your options.</p>
+          </div>
+          <ul className="grid gap-4 text-sm leading-relaxed text-foreground">
+            <li className="flex items-center gap-3"><MessageCircle className="h-5 w-5 shrink-0 text-secondary" /> Tell us about your concerns or goals</li>
+            <li className="flex items-center gap-3"><Camera className="h-5 w-5 shrink-0 text-secondary" /> Add up to 10 photos, if you’d like</li>
+            <li className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-secondary" /> Hear from the team, with no obligation</li>
+          </ul>
+          <Button asChild size="lg" variant="secondary" className="h-auto min-h-12 w-full whitespace-normal py-3 text-foreground lg:w-auto">
+            <Link to="/free-consultation">Request a free consultation</Link>
+          </Button>
         </div>
       </section>
 

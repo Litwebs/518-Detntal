@@ -41,6 +41,7 @@ export default function Footer() {
                 { label: "Home", to: "/" },
                 { label: "About", to: "/about" },
                 { label: "Treatments", to: "/treatments" },
+                { label: "Free Consultation", to: "/free-consultation" },
                 { label: "Fees", to: "/fees" },
                 { label: "Contact", to: "/contact" },
               ].map((link) => (

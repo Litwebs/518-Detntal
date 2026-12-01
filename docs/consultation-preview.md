@@ -1,19 +1,19 @@
-# Consultation delivery test
+# Free online consultation
 
-The form at `/free-consultation/` is temporarily enabled for test delivery through FormSubmit to `litwebs@outlook.com`. Its banner, consent and success page identify the test and prohibit real patient details and photographs. No navigation link promoting this as a live patient service has been added.
+The consultation form at `/free-consultation/` is linked from the homepage hero, introduction section, primary navigation, footer and mobile action bar. It accepts enquiry details and up to ten optional photographs. A native multipart submission sends all details and the compressed JPEG files through FormSubmit.
 
-## Recipient configuration
+## Recipient
 
-The central configuration is `src/config/consultation.ts`. `VITE_CONSULTATION_RECIPIENT_EMAIL` can override the recipient before building. This address is public; never put API keys or SMTP passwords in a `VITE_*` variable. Update `.env.local` and restart for local changes, or configure the build environment and rebuild for deployment.
+The recipient currently remains `litwebs@outlook.com`, as requested. Configure `VITE_CONSULTATION_RECIPIENT_EMAIL` before building to change it. This value is public; never add SMTP credentials or private API keys to a VITE variable. Keep the recipient disclosure, consent text and any operational privacy documentation aligned when changing it.
 
-The final step uses a native `multipart/form-data` POST to FormSubmit. All details are sent as named hidden fields; each compressed JPEG is assigned to its own native file input using `DataTransfer`. Browser support is checked before allowing photo submission. FormSubmit's CAPTCHA is kept enabled and a honeypot is included. No CC recipients or patient autoresponse copies are configured.
+FormSubmit must activate each new recipient. It queues text before activation but does not retain attachments in the queue, so activate first and send a new submission afterwards when verifying file delivery. Keep provider CAPTCHA and the honeypot enabled.
 
-On first use, the recipient must activate the form using FormSubmit's email. An activation request does not prove delivery of a consultation or its attachments. After activation, send another synthetic test and verify all text fields and all ten attachments in the inbox. The return page explicitly states that it cannot verify inbox delivery.
+## Photos
 
-## Upload budget
+Images are processed on the visitor's device, re-encoded to JPEG and capped at 800 KB each, allowing ten photos within an 8 MB total. Originals are not modified. Photos are optional and support an enquiry rather than a clinical diagnosis. Files remain in temporary browser memory until submitted; the app does not persist them in local storage.
 
-Allow up to 10 JPG, PNG or WebP source images. Re-encode on the device as JPEG, with a maximum of 800 KB per output image and an 8 MB combined limit. Source images are limited to 25 MB and 60 megapixels to bound browser work. Uploaded files are temporary browser objects until submission; nothing is persisted in local storage.
+## Information handling
 
-## Opening to patients
+The form discloses FormSubmit processing and delivery to Litwebs, offers phone contact as an alternative, and requires consent without subscribing visitors to marketing. No CC or automatic copies to the sender are configured. FormSubmit documents a 30-day text archive; attachments are not recoverable from that archive. Email copies require management in the recipient mailbox.
 
-This test is not approval for processing real health information. Before a patient launch, the practice must approve the processor, mailbox access controls, privacy notice, lawful basis, retention and transfer arrangements. Replace the test consent and notices with approved patient-facing wording, configure the approved recipient, and retest delivery. Keep original photographs for clinician follow-up: compressed enquiry photographs do not provide a diagnosis.
+The form copy is not a certification of GDPR compliance. The practice and website provider remain responsible for appropriate processor agreements, lawful bases, access controls, retention and international-transfer arrangements. Do not represent those operational matters as verified solely by the website implementation.

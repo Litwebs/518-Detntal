@@ -26,7 +26,7 @@ test("every public route has a real entry and old Google links have HTML redirec
     const sitemap = await readFile(join(directory, "sitemap.xml"), "utf8");
     assert.equal((sitemap.match(/<loc>/g) || []).length, pages.filter(page => !page.noindex).length);
     assert.ok(!sitemap.includes(".php"));
-    assert.ok(!sitemap.includes("/free-consultation/"));
+    assert.ok(sitemap.includes("/free-consultation/"));
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

@@ -1,7 +1,7 @@
 export const siteOrigin = "https://518dental.co.uk";
 
 export const pages = [
-  { path: "/free-consultation/", title: "Consultation Form Test | 518 Dental", description: "Test the 518 Dental consultation form with sample details and non-patient images. Test submissions are delivered to Litwebs.", noindex: true },
+  { path: "/free-consultation/", title: "Free Online Consultation | 518 Dental Rochdale", description: "Request a free online consultation with 518 Dental in Rochdale. Tell us about your smile, add optional photos and explore your treatment options." },
   { path: "/", title: "518 Dental | Family Dental Care in Rochdale", description: "518 Dental offers NHS and private dental care in Rochdale, including check-ups, hygiene, cosmetic dentistry and dental implants. Contact our friendly team." },
   { path: "/about/", title: "About 518 Dental | Family Dental Care in Rochdale", description: "Get to know 518 Dental, our family-run Rochdale practice, and take a look inside our welcoming spaces." },
   { path: "/meet-the-team/", title: "Meet the Team | 518 Dental Rochdale", description: "Meet the dentists and team at 518 Dental in Rochdale." },

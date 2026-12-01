@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Meet The Team", to: "/meet-the-team" },
   { label: "Patient Journey", to: "/patient-journey" },
   { label: "Treatments", to: "/treatments" },
+  { label: "Free Consultation", to: "/free-consultation" },
   { label: "Fees", to: "/fees" },
   { label: "Dental Referral", to: "/dental-referral" },
   { label: "Contact", to: "/contact" },
@@ -28,12 +29,12 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className={`px-3 py-2 text-sm font-medium transition-colors hover:text-secondary ${
+              className={`px-2 py-2 text-sm font-medium transition-colors hover:text-secondary ${
                 location.pathname === link.to
                   ? "text-secondary"
                   : "text-foreground"
@@ -44,7 +45,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <a
             href="tel:01706527127"
             className="text-secondary hover:text-secondary/80 transition-colors"
@@ -62,7 +63,9 @@ export default function Header() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="lg:hidden text-foreground p-2"
+          className="xl:hidden text-foreground p-2"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -70,7 +73,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden border-t border-border bg-card animate-fade-up">
+        <div className="xl:hidden border-t border-border bg-card animate-fade-up">
           <nav className="container mx-auto flex flex-col px-4 py-4 gap-1">
             {navLinks.map((link) => (
               <Link
