@@ -130,7 +130,7 @@
 .home-hero .bg-gradient-to-r { background: linear-gradient(90deg,rgba(9,13,11,.88),rgba(9,13,11,.62) 55%,rgba(9,13,11,.22)); }
 .treatment-grid { border-top: 1px solid hsl(var(--border)); border-left: 1px solid hsl(var(--border)); }
 .treatment-grid > a { border-right: 1px solid hsl(var(--border)); border-bottom: 1px solid hsl(var(--border)); }
-.treatment-grid .flat-panel { background: transparent; transition: background-color .3s; }
+.treatment-grid .flat-panel { border: 0; background: transparent; transition: background-color .3s; }
 .treatment-grid a:hover .flat-panel, .treatment-grid a:focus-visible .flat-panel { background: #eee7da; }
 .treatment-grid .bg-secondary\/10 { background: transparent; padding: 0; }
 main > section:first-child:not(.home-hero) h1 { font-weight: 400; letter-spacing: -.025em; }
