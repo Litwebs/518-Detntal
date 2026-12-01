@@ -13,7 +13,7 @@
     --primary: 240 10% 4%;
     --primary-foreground: 0 0% 100%;
     --secondary: 36 47% 56%;
-    --secondary-foreground: 35 25% 10%;
+    --secondary-foreground: 0 0% 100%;
     --muted: 40 20% 96%;
     --muted-foreground: 240 4% 46%;
     --accent: 37 50% 54%;
@@ -25,7 +25,9 @@
     --ring: 37 50% 54%;
     --radius: 0px;
     --gold: 36 47% 56%;
-    --gold-foreground: 35 25% 10%;
+    --gold-button: 35 49% 40%;
+    --gold-button-hover: 35 49% 34%;
+    --gold-foreground: 0 0% 100%;
     --warm-white: 36 56% 97%;
     --deep-black: 240 10% 4%;
 
@@ -49,7 +51,7 @@
     --primary: 0 0% 98%;
     --primary-foreground: 240 10% 4%;
     --secondary: 36 47% 56%;
-    --secondary-foreground: 35 25% 10%;
+    --secondary-foreground: 0 0% 100%;
     --muted: 240 4% 16%;
     --muted-foreground: 240 4% 65%;
     --accent: 37 50% 54%;

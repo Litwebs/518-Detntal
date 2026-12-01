@@ -117,7 +117,7 @@ export default function Treatments() {
                     <h3 className="font-serif text-lg font-semibold mb-2">Interested in a treatment?</h3>
                     <p className="text-sm text-muted-foreground mb-4">Get in touch to discuss your options.</p>
                     <Button asChild className="w-full">
-                      <Link to="/contact">Book / Enquire</Link>
+                      <Link to="/free-consultation">Free online consultation</Link>
                     </Button>
                     <div className="mt-4">
                       <a href="tel:01706527127" className="text-sm text-secondary hover:underline">

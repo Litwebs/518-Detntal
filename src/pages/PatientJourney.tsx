@@ -36,7 +36,7 @@ const steps = [
         Contact us by phone on{" "}
         <a
           href="tel:01706527127"
-          className="inline-flex bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90"
+          className="inline-flex bg-gold-button px-3 py-1 text-sm font-semibold text-white transition-colors hover:bg-gold-button-hover"
         >
           01706 527127
         </a>{" "}
@@ -117,7 +117,7 @@ export default function PatientJourney() {
           </div>
           <div className="mt-12 text-center">
             <p className="mb-4 text-muted-foreground">Ready to arrange an appointment or have a question about your care?</p>
-            <Link to="/contact" className="inline-flex items-center justify-center bg-secondary px-6 py-3 font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+            <Link to="/contact" className="inline-flex items-center justify-center bg-gold-button px-6 py-3 font-semibold text-white transition-colors hover:bg-gold-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
               Contact Us
             </Link>
           </div>

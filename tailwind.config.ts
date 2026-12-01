@@ -26,6 +26,8 @@ export default {
         gold: {
           DEFAULT: "hsl(var(--gold))",
           foreground: "hsl(var(--gold-foreground))",
+          button: "hsl(var(--gold-button))",
+          "button-hover": "hsl(var(--gold-button-hover))",
         },
         "warm-white": "hsl(var(--warm-white))",
         "deep-black": "hsl(var(--deep-black))",

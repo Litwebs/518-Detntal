@@ -31,7 +31,7 @@ export default function Header() {
   const current = (to: string) => pathname === to ? "page" as const : undefined;
   return (
     <header className="site-header sticky top-0 z-50 border-b border-border bg-background">
-      <div className="container mx-auto flex h-20 items-center justify-between gap-6 px-5 md:h-24 md:px-8">
+      <div className="container mx-auto flex h-20 items-center justify-between gap-4 px-5 md:h-24 md:px-8">
         <Link to="/" aria-label="518 Dental home" className="shrink-0">
           <img src={`${import.meta.env.BASE_URL}518.jpg`} alt="518 Dental" className="h-12 w-auto md:h-14" />
         </Link>
@@ -50,14 +50,22 @@ export default function Header() {
           <a href="tel:01706527127" aria-label="Call 518 Dental on 01706 527127" className="p-2 text-foreground hover:text-secondary"><Phone className="h-5 w-5" /></a>
           <Button asChild><Link to="/free-consultation">Free consultation</Link></Button>
         </div>
-        <button onClick={() => setOpen(!open)} className="flex h-12 items-center gap-3 lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
-          <span className="text-xs uppercase tracking-widest">Menu</span>{open ? <X /> : <Menu />}
-        </button>
+        <div className="flex items-center gap-3 lg:hidden">
+          <Button asChild className="min-h-11 px-3 py-2 text-xs"><Link to="/free-consultation">Free consultation</Link></Button>
+          <button onClick={() => setOpen(!open)} className="flex h-12 w-10 items-center justify-center sm:w-auto sm:gap-3" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
+            <span className="hidden text-xs uppercase tracking-widest sm:inline">Menu</span>{open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
       {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation border-t border-border bg-background px-6 py-5 lg:hidden">
+        <div className="mb-6 border-b border-border pb-6">
+          <p className="mb-2 font-serif text-2xl">Your smile starts here.</p>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">Tell us about your smile and add up to 10 optional photos. No obligation to proceed.</p>
+          <Button asChild className="w-full whitespace-normal text-center"><Link to="/free-consultation">Start your free online consultation</Link></Button>
+        </div>
         <div className="grid gap-6 sm:grid-cols-2">
           <div><p className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">Our practice</p>{practiceLinks.map(link => <Link className="mobile-nav-link" key={link.to} to={link.to} aria-current={current(link.to)}>{link.label}</Link>)}</div>
-          <div>{mainLinks.map(link => <Link className="mobile-nav-link" key={link.to} to={link.to} aria-current={current(link.to)}>{link.label}</Link>)}<Button asChild className="mt-4 w-full"><Link to="/free-consultation">Free consultation</Link></Button></div>
+          <div>{mainLinks.map(link => <Link className="mobile-nav-link" key={link.to} to={link.to} aria-current={current(link.to)}>{link.label}</Link>)}</div>
         </div>
       </nav>}
     </header>
