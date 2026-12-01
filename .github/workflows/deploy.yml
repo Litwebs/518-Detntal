@@ -26,6 +26,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Check TypeScript
+        run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Check consultation validation and photo handling
+        run: npm test -- --run src/lib/consultationPhotos.test.ts src/lib/consultationSubmission.test.ts
       - name: Check direct routes and legacy links
         run: npm run test:routes
       - name: Build and publish with npm run deploy

@@ -325,8 +325,8 @@ export default function Index() {
                   key={member.name}
                   className="overflow-hidden border border-border transition-all duration-300"
                 >
-                  <CardContent className="p-8">
-                    <div className="mb-5 mx-auto flex h-28 w-28 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
+                  <CardContent className="p-6">
+                    <div className="mb-5 mx-auto flex aspect-square w-full max-w-64 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
                       {member.image ? (
                         <img src={member.image} alt={member.name} className={`h-full w-full object-cover object-center ${member.portraitClass ?? ""}`} loading="lazy" decoding="async" />
                       ) : (

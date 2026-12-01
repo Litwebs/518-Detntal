@@ -76,7 +76,7 @@ export default function MeetTheTeam() {
                   onClick={() => setSelected(member)}
                 >
                   <CardContent className="p-8 text-center">
-                    <div className="mb-6 mx-auto flex h-36 w-36 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
+                    <div className="mb-6 mx-auto flex aspect-square w-full max-w-72 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
                       {member.image ? (
                         <img src={member.image} alt={member.name} className={`h-full w-full object-cover object-center ${member.portraitClass ?? ""}`} loading="lazy" decoding="async" />
                       ) : (
@@ -124,7 +124,7 @@ export default function MeetTheTeam() {
 
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
         <DialogContent className="max-w-lg max-h-[90dvh] overflow-y-auto">
-          <div className="mx-auto flex h-40 w-40 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
+          <div className="mx-auto flex aspect-square w-full max-w-72 items-center justify-center overflow-hidden border-4 border-secondary/20 bg-secondary/10">
             {selected?.image ? (
               <img src={selected.image} alt={selected.name} className={`h-full w-full object-cover object-center ${selected?.portraitClass ?? ""}`} loading="lazy" decoding="async" />
             ) : (
