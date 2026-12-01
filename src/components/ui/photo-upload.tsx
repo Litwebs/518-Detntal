@@ -24,7 +24,7 @@ export function PhotoUpload({ value, onChange, onBusyChange }: {
   async function add(files: File[]) {
     if (busyRef.current) return;
     if (!files.length) return;
-    if (current.current.length + files.length > MAX_PHOTOS) { setError("You can add up to six photos. Remove one before adding another."); return; }
+    if (current.current.length + files.length > MAX_PHOTOS) { setError(`You can add up to ${MAX_PHOTOS} photos. Remove one before adding another.`); return; }
     busyRef.current = true; setBusy(true); onBusyChange(true); setError("");
     const next = [...current.current];
     const errors: string[] = [];
@@ -64,7 +64,7 @@ export function PhotoUpload({ value, onChange, onBusyChange }: {
       </Button>
       <input ref={input} id="consultation-photos" className="sr-only" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-label="Choose consultation photos"
         onChange={e => { void add(Array.from(e.target.files ?? [])); e.target.value = ""; }} disabled={busy} />
-      <span className="upload-limits">JPG, PNG or WebP · Up to 6 photos · 8 MB total after compression</span>
+      <span className="upload-limits">JPG, PNG or WebP · Up to {MAX_PHOTOS} photos · 8 MB total after compression</span>
     </div>
     <div className="photo-upload-status" aria-live="polite">{busy ? "Resizing photos on your device. Please wait." : `${value.length} of ${MAX_PHOTOS} photos added · ${formatBytes(total)} of 8 MB`}</div>
     {error && <p role="alert" className="consultation-error">{error}</p>}

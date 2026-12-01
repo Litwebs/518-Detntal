@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PhotoUpload, type UploadedPhoto } from "@/components/ui/photo-upload";
 import { formatBytes } from "@/lib/consultationPhotos";
+import { consultationConfig } from "@/config/consultation";
 import reception from "@/assets/practice/practice-19.webp";
 import "./FreeConsultation.css";
 
@@ -30,7 +31,11 @@ export default function FreeConsultation() {
     }
   }, [step, done]);
   const field = (key: keyof typeof data, value: string | boolean) => setData(old => ({ ...old, [key]: value }));
-  function next(e: FormEvent<HTMLFormElement>) { e.preventDefault(); if (step < 2) setStep(step + 1); else setDone(true); }
+  function next(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (step < 2) setStep(step + 1);
+    else if (consultationConfig.submissionMode === "preview") setDone(true);
+  }
   function reset() { photos.forEach(p => URL.revokeObjectURL(p.url)); setPhotos([]); setData(initial); setStep(0); setDone(false); }
 
   return <Layout>

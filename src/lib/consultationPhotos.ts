@@ -1,5 +1,6 @@
-export const MAX_PHOTOS = 6;
+export const MAX_PHOTOS = 10;
 export const MAX_TOTAL_BYTES = 8_000_000;
+export const MAX_PHOTO_BYTES = MAX_TOTAL_BYTES / MAX_PHOTOS;
 export const MAX_SOURCE_BYTES = 25_000_000;
 export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -35,10 +36,10 @@ export async function compressPhoto(file: File): Promise<File> {
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/jpeg", .88 - pass * .05));
       canvas.width = canvas.height = 0;
-      if (blob && blob.size <= 1_000_000) break;
+      if (blob && blob.size <= MAX_PHOTO_BYTES) break;
       edge = Math.round(edge * .8);
     }
-    if (!blob || blob.size > 1_500_000) throw new Error(`${file.name}: we couldn't reduce this photo enough. Please choose a smaller copy.`);
+    if (!blob || blob.size > MAX_PHOTO_BYTES) throw new Error(`${file.name}: we couldn't reduce this photo enough. Please choose a smaller copy.`);
     return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
   } finally {
     bitmap.close();
