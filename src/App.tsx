@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import PageNavigation from "@/components/PageNavigation";
 import Index from "./pages/Index.tsx";
 import About from "./pages/About.tsx";
 import MeetTheTeam from "./pages/MeetTheTeam.tsx";
@@ -18,14 +19,6 @@ import FreeConsultation from "./pages/FreeConsultation.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
-
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-}
 
 function PageMetadata() {
   const { pathname } = useLocation();
@@ -67,7 +60,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <ScrollToTop />
+        <PageNavigation />
         <PageMetadata />
         <Routes>
           <Route path="/" element={<Index />} />

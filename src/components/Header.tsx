@@ -18,8 +18,8 @@ const mainLinks = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-  useEffect(() => { setOpen(false); }, [pathname]);
+  const { pathname, key } = useLocation();
+  useEffect(() => { setOpen(false); }, [key]);
   useEffect(() => {
     if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -31,9 +31,9 @@ export default function Header() {
   const current = (to: string) => pathname === to ? "page" as const : undefined;
   return (
     <header className="site-header sticky top-0 z-50 border-b border-border bg-background">
-      <div className="container mx-auto flex h-20 items-center justify-between gap-4 px-5 md:h-24 md:px-8">
-        <Link to="/" aria-label="518 Dental home" className="shrink-0">
-          <img src={`${import.meta.env.BASE_URL}518.jpg`} alt="518 Dental" className="h-12 w-auto md:h-14" />
+      <div className="container mx-auto grid h-20 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:h-24 md:px-8 lg:flex lg:justify-between lg:gap-4">
+        <Link to="/" aria-label="518 Dental home" className="min-w-0 justify-self-start lg:shrink-0">
+          <img src={`${import.meta.env.BASE_URL}518.jpg`} alt="518 Dental" className="h-12 w-auto max-w-full object-contain object-left md:h-14" />
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
           <DropdownMenu>
@@ -50,12 +50,12 @@ export default function Header() {
           <a href="tel:01706527127" aria-label="Call 518 Dental on 01706 527127" className="p-2 text-foreground hover:text-secondary"><Phone className="h-5 w-5" /></a>
           <Button asChild><Link to="/free-consultation">Free consultation</Link></Button>
         </div>
-        <div className="flex items-center gap-3 lg:hidden">
-          <Button asChild className="min-h-11 px-3 py-2 text-xs"><Link to="/free-consultation">Free consultation</Link></Button>
-          <button onClick={() => setOpen(!open)} className="flex h-12 w-10 items-center justify-center sm:w-auto sm:gap-3" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
-            <span className="hidden text-xs uppercase tracking-widest sm:inline">Menu</span>{open ? <X /> : <Menu />}
-          </button>
-        </div>
+        <Button asChild className="h-12 min-h-12 px-3 text-xs sm:px-5 sm:text-sm lg:hidden">
+          <Link to="/free-consultation">Free consultation</Link>
+        </Button>
+        <button onClick={() => setOpen(!open)} className="flex h-12 w-12 items-center justify-center justify-self-end lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
+          {open ? <X /> : <Menu />}
+        </button>
       </div>
       {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation border-t border-border bg-background px-6 py-5 lg:hidden">
         <div className="mb-6 border-b border-border pb-6">
