@@ -14,6 +14,7 @@ test("every public route has a real entry and old Google links have HTML redirec
     for (const page of pages) {
       const html = await readFile(join(directory, page.path.slice(1), "index.html"), "utf8");
       assert.ok(html.includes(`href="${siteOrigin}${page.path}"`), page.path);
+      if (page.noindex) assert.ok(html.includes('name="robots" content="noindex, nofollow"'));
       assert.ok(html.includes('src="/assets/app.js"'), "nested entries retain absolute asset URLs");
     }
     for (const [oldPath, target] of Object.entries(legacyRedirects)) {
@@ -23,8 +24,9 @@ test("every public route has a real entry and old Google links have HTML redirec
       assert.ok(pages.some((page) => page.path === target.split("#")[0]), "redirect must point to a real page");
     }
     const sitemap = await readFile(join(directory, "sitemap.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, pages.length);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, pages.filter(page => !page.noindex).length);
     assert.ok(!sitemap.includes(".php"));
+    assert.ok(!sitemap.includes("/free-consultation/"));
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

@@ -8,6 +8,8 @@ const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&q
 export function pageHtml(template, page) {
   const canonical = siteOrigin + page.path;
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(page.title)}</title>`);
+  html = html.replace(/<meta\b[^>]*name="robots"[^>]*>/gi, "");
+  if (page.noindex) html = html.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>');
   html = html.replace(/<link\b[^>]*rel="canonical"[^>]*>/gi, "");
   for (const [attribute, name, value] of [
     ["name", "description", page.description],
@@ -50,7 +52,7 @@ export async function buildStaticPages(distDirectory = resolve("dist")) {
   }
   await writeFile(join(distDirectory, "404.html"), template);
   await writeFile(join(distDirectory, ".nojekyll"), "");
-  await writeFile(join(distDirectory, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `  <url><loc>${siteOrigin}${page.path}</loc></url>`).join("\n")}\n</urlset>\n`);
+  await writeFile(join(distDirectory, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(page => !page.noindex).map((page) => `  <url><loc>${siteOrigin}${page.path}</loc></url>`).join("\n")}\n</urlset>\n`);
   console.log(`Prepared ${pages.length} page entries and ${Object.keys(legacyRedirects).length} legacy redirects.`);
 }
 

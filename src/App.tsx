@@ -14,6 +14,7 @@ import Treatments from "./pages/Treatments.tsx";
 import Fees from "./pages/Fees.tsx";
 import DentalReferral from "./pages/DentalReferral.tsx";
 import Contact from "./pages/Contact.tsx";
+import FreeConsultation from "./pages/FreeConsultation.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,9 @@ function PageMetadata() {
     const page = pages.find((entry) => entry.path.replace(/\/$/, "") === pathname.replace(/\/$/, ""));
     if (!page) return;
     document.title = page.title;
+    const robots = document.querySelector('meta[name="robots"]') ?? document.head.appendChild(document.createElement("meta"));
+    robots.setAttribute("name", "robots");
+    robots.setAttribute("content", "noindex" in page && page.noindex ? "noindex, nofollow" : "index, follow");
     const canonical = document.querySelector('link[rel="canonical"]') ?? document.head.appendChild(document.createElement("link"));
     canonical.setAttribute("rel", "canonical");
     canonical.setAttribute("href", siteOrigin + page.path);
@@ -74,8 +78,9 @@ const App = () => (
           <Route path="/fees" element={<Fees />} />
           <Route path="/dental-referral" element={<DentalReferral />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/free-consultation" element={<FreeConsultation />} />
           {Object.entries(legacyRedirects).map(([path, target]) => (
-            <Route key={path} path={path} element={<LegacyRedirect target={target} />} />
+            <Route key={path} path={path} element={<LegacyRedirect target={String(target)} />} />
           ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
