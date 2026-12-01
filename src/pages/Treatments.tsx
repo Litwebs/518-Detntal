@@ -132,8 +132,8 @@ export default function Treatments() {
         </div>
       </section>
 
-      {/* Mobile fixed CTA */}
-      <div className="fixed bottom-16 left-0 right-0 z-40 p-3 lg:hidden">
+      {/* Mobile treatment enquiry */}
+      <div className="border-t border-border bg-background p-5 lg:hidden">
         <Button asChild className="w-full">
           <Link to="/contact"><Calendar className="mr-2 h-4 w-4" /> Enquire About Treatment</Link>
         </Button>
