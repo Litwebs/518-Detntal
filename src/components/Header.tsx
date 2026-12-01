@@ -31,7 +31,7 @@ export default function Header() {
   const current = (to: string) => pathname === to ? "page" as const : undefined;
   return (
     <header className="site-header sticky top-0 z-50 border-b border-border bg-background">
-      <div className="container mx-auto grid h-20 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 md:h-24 md:px-8 lg:flex lg:justify-between lg:gap-4">
+      <div className="container mx-auto flex h-20 items-center justify-between gap-4 px-4 md:h-24 md:px-8">
         <Link to="/" aria-label="518 Dental home" className="min-w-0 justify-self-start lg:shrink-0">
           <img src={`${import.meta.env.BASE_URL}518.jpg`} alt="518 Dental" className="h-12 w-auto max-w-full object-contain object-left md:h-14" />
         </Link>
@@ -50,9 +50,6 @@ export default function Header() {
           <a href="tel:01706527127" aria-label="Call 518 Dental on 01706 527127" className="p-2 text-foreground hover:text-secondary"><Phone className="h-5 w-5" /></a>
           <Button asChild><Link to="/free-consultation">Free consultation</Link></Button>
         </div>
-        <Button asChild className="h-12 min-h-12 px-3 text-xs sm:px-5 sm:text-sm lg:hidden">
-          <Link to="/free-consultation">Free consultation</Link>
-        </Button>
         <button onClick={() => setOpen(!open)} className="flex h-12 w-12 items-center justify-center justify-self-end lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
           {open ? <X /> : <Menu />}
         </button>
